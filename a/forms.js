@@ -17,7 +17,6 @@
   }
 
   document.querySelectorAll("form[data-endpoint]").forEach(function (form) {
-    var stamp = Date.now();
     var btn = form.querySelector("button[type=submit], button:not([type])");
 
     form.addEventListener("submit", function (e) {
@@ -34,7 +33,6 @@
       new FormData(form).forEach(function (v, k) {
         data[k] = v;
       });
-      data.mp_ts = stamp;
       data.formType = form.dataset.formType || "application";
 
       fetch(form.dataset.endpoint, {

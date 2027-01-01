@@ -7,6 +7,11 @@ addEventListener('mousemove',e=>{if(!cur)return;cur.style.opacity='1';
 cur.style.transform='translate('+e.clientX+'px,'+e.clientY+'px)';},{passive:true});
 const bg=document.getElementById('burger'),ul=document.getElementById('menu');
 if(bg)bg.onclick=()=>ul.classList.toggle('open');
+/* the header button is hidden on phones, so put the same link in the phone menu */
+const navBtn=document.querySelector('#nav .btn');
+if(ul&&navBtn){const li=document.createElement('li');li.className='m-only';
+const a=document.createElement('a');a.className='lk';a.href=navBtn.getAttribute('href');a.textContent=navBtn.textContent;
+li.appendChild(a);ul.appendChild(li);}
 
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:0.02,rootMargin:'0px 0px -6% 0px'});
 document.querySelectorAll('.rv,.lit,.cin,.plugsec').forEach(el=>io.observe(el));
@@ -67,8 +72,11 @@ if(heroEl){heroEl.addEventListener('mousemove',e=>{
  const inner=heroEl.querySelector('.hero-in');if(inner)inner.style.transform='translate('+(x*13)+'px,'+(y*10)+'px)';});
 heroEl.addEventListener('mouseleave',()=>{const inner=heroEl.querySelector('.hero-in');if(inner)inner.style.transform='';});}
 
-const pre=document.getElementById('pre');
-if(pre){document.body.style.overflow='hidden';
+/* the opening cover plays once per visit, not again on every page */
+const pre=document.getElementById('pre');let seenCover=false;
+try{seenCover=sessionStorage.getItem('mp_cover')==='1';sessionStorage.setItem('mp_cover','1');}catch{/* storage blocked: show it */}
+if(pre&&seenCover)pre.remove();
+else if(pre){document.body.style.overflow='hidden';
 setTimeout(()=>{pre.classList.add('done');document.body.style.overflow='';
 window.scrollTo(0,0);},3200);
 setTimeout(()=>pre.remove(),4600);}

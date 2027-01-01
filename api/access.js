@@ -79,12 +79,15 @@ export default async function handler(req, res) {
   const data = typeof req.body === "object" && req.body ? req.body : {};
 
   // Honeypot: hidden fields no human fills in.
+  // A browser's autofill can fill them, so never answer "Thank you" here: say it did not go through.
+  // The old check compared the visitor's clock with ours and dropped real applications when it ran fast.
   if (data.mp_website || data.mp_company_url) {
-    return res.status(202).json({ ok: true });
-  }
-  // Submitted faster than a person can type.
-  if (data.mp_ts && Date.now() - Number(data.mp_ts) < 3000) {
-    return res.status(202).json({ ok: true });
+    console.warn("access: hidden field was filled in; submission not delivered");
+    return res.status(422).json({
+      ok: false,
+      error:
+        "We could not submit this automatically. Please email info@medplugrx.com and we will respond within two business days.",
+    });
   }
 
   for (const k of Object.keys(data)) {
@@ -126,6 +129,9 @@ export default async function handler(req, res) {
     data.lastName || ""
   )}`.trim();
 
+  // On a referral, a reply should reach the person who wrote in, not the colleague they named.
+  const replyTo = kind === "referral" ? data.referrerEmail : data.email;
+
   if (!RESEND_KEY) {
     // No mail credential configured. Say so instead of showing a success
     // panel — a silent thank-you is exactly the failure being fixed here.
@@ -149,7 +155,7 @@ export default async function handler(req, res) {
         to: TO,
         subject,
         html,
-        ...(data.email ? { reply_to: String(data.email) } : {}),
+        ...(replyTo ? { reply_to: String(replyTo) } : {}),
       }),
     });
     if (!r.ok) throw new Error(`Resend ${r.status}: ${await r.text()}`);
