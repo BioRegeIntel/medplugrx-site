@@ -260,8 +260,10 @@ footer a{color:#A9A39A;text-decoration:none;display:block;padding:6px 0;transiti
 footer a:hover{color:var(--gold)}
 .legal{border-top:1px solid var(--hair);padding-top:30px;line-height:1.9;font-size:11px;color:#5A5750}
 
+nav ul li.m-only{display:none}
 @media(max-width:960px){
 #burger{display:block}
+nav ul li.m-only{display:block}
 nav ul{position:fixed;inset:84px 0 auto 0;flex-direction:column;gap:0;padding:20px 34px 34px;
 background:rgba(3,3,6,.97);backdrop-filter:blur(20px);border-bottom:1px solid var(--hair);
 transform:translateY(-130%);transition:transform .5s cubic-bezier(.4,0,.2,1)}

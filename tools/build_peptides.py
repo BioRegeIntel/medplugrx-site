@@ -399,7 +399,7 @@ def page_manufacturing():
 
 # ───────────────────────────── PACKAGING ─────────────────────────────
 def page_packaging():
-    p = head("Packaging &amp; Market Position — A Retail Object, Not a Dispensing Container | Med Plug RX Peptides",
+    p = head("Packaging & Market Position — A Retail Object, Not a Dispensing Container | Med Plug RX Peptides",
              "Rigid book-style box with magnetic flip lid, die-cut tray for the pen and needle tips, instructions printed inside the lid. How the Med Plug RX pen compares with cleared device suppliers and consumer accessories.",
              "packaging.html", og="pep-vanity.jpg")
     p += pre() + DEFS + nav("packaging.html") + SPLIT_SHORT
